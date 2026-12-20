@@ -1,0 +1,4 @@
+{
+  "parent": "minecraft:block/carpet",
+  "textures": { "wool": "skyatc:block/runway_marker" }
+}

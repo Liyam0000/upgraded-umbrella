@@ -1,0 +1,10 @@
+{
+  "block.skyatc.runway_marker": "Marqueur de piste",
+  "block.skyatc.ndb_beacon": "Balise radio NDB",
+  "block.skyatc.ils_antenna": "Antenne ILS",
+  "block.skyatc.control_tower": "Tour de contrôle",
+  "item.skyatc.flight_plan": "Plan de vol",
+  "item.skyatc.adf_receiver": "Récepteur radio ADF",
+  "key.skyatc.toggle_hud": "Afficher le HUD de vol en permanence",
+  "key.categories.skyatc": "SkyATC"
+}

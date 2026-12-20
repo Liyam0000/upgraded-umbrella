@@ -1,0 +1,10 @@
+{
+  "block.skyatc.runway_marker": "Runway Marker",
+  "block.skyatc.ndb_beacon": "NDB Radio Beacon",
+  "block.skyatc.ils_antenna": "ILS Antenna",
+  "block.skyatc.control_tower": "Control Tower",
+  "item.skyatc.flight_plan": "Flight Plan",
+  "item.skyatc.adf_receiver": "ADF Radio Receiver",
+  "key.skyatc.toggle_hud": "Always show flight HUD",
+  "key.categories.skyatc": "SkyATC"
+}

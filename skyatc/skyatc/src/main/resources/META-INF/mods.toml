@@ -1,0 +1,33 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="skyatc"
+version="${mod_version}"
+displayName="SkyATC"
+description='''
+Tour de contrôle et aéroport : pistes, balises radio NDB, ILS simplifié, plans de vol et HUD de vol.
+Intégration optionnelle avec SkyWeather (METAR, vent de face/travers).
+'''
+
+[[dependencies.skyatc]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.skyatc]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.skyatc]]
+    modId="skyweather"
+    mandatory=false
+    versionRange="[1.0.0,)"
+    ordering="AFTER"
+    side="BOTH"
