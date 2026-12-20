@@ -1,4 +1,4 @@
-name: Build mods
+name: Build SkyMap
 
 on:
   push:
@@ -8,13 +8,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        mod: [skyweather, skyatc, skymap]
-    defaults:
-      run:
-        working-directory: ${{ matrix.mod }}
     steps:
       - uses: actions/checkout@v4
 
@@ -23,17 +16,21 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      # Les dossiers n'ont pas de gradlew : on installe Gradle directement.
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.1.1
 
+      # Trouve le build.gradle, que le projet soit à la racine ou dans un dossier (ex. skymap/)
+      - name: Locate project
+        id: proj
+        run: echo "dir=$(dirname "$(find . -name build.gradle -not -path './.git/*' | head -n 1)")" >> "$GITHUB_OUTPUT"
+
       - name: Build
+        working-directory: ${{ steps.proj.outputs.dir }}
         run: gradle build --no-daemon --stacktrace
 
-      - name: Upload jar
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.mod }}
-          path: ${{ matrix.mod }}/build/libs/*.jar
+          name: skymap
+          path: ${{ steps.proj.outputs.dir }}/build/libs/*.jar
           if-no-files-found: error
